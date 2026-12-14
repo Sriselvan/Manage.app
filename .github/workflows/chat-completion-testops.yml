@@ -122,7 +122,7 @@ jobs:
         run: node tests/runner-e2e/chat-completion-testops-cli.mjs launch-plan
       - name: Retain token-free registration and launch receipts
         if: always() && needs.authorize.outputs.operation != 'evaluate'
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: chat-completion-testops-setup-${{ github.run_id }}-1
           path: |
@@ -133,7 +133,7 @@ jobs:
       - name: Retain the exact authenticated selection
         id: selection_upload
         if: steps.selection.outcome == 'success'
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: chat-completion-testops-selection-${{ github.run_id }}-1
           path: testops-pilot-selection.json
@@ -193,7 +193,7 @@ jobs:
           sha256sum chat-completion-build.tar.gz > chat-completion-build.tar.gz.sha256
       - name: Retain credential-free immutable outputs
         id: bundle
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: chat-completion-build-${{ github.run_id }}-1
           path: |
@@ -448,7 +448,7 @@ jobs:
           EXPORT_OUTCOME: ${{ steps.export.outcome }}
         run: test "$EXPORT_OUTCOME" = success
       - name: Retain the metadata-only TestOps projection
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: chat-completion-testops-projection-${{ github.run_id }}-1
           path: runner-e2e-testops/
@@ -494,7 +494,7 @@ jobs:
         run: node tests/runner-e2e/chat-completion-testops-cli.mjs verify-upload runner-e2e-testops
       - name: Retain closed TestOps verification receipts
         if: always() && !cancelled() && (steps.verification.outcome == 'success' || steps.verification.outcome == 'failure')
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: chat-completion-testops-verification-${{ github.run_id }}-1
           path: |
